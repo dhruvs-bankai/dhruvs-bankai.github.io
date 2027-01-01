@@ -41,6 +41,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -52,7 +53,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Ambient background: two soft glows and a faint technical grid */
@@ -1250,7 +1251,7 @@ ol {
     left: 0;
     right: 0;
     padding: 10px 24px 22px;
-    background: rgba(7, 11, 20, 0.97);
+    background: #070b14;
     border-bottom: 1px solid var(--border);
     box-shadow: 0 24px 40px rgba(2, 6, 16, 0.5);
     display: none;
