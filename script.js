@@ -141,10 +141,10 @@
     })
     .filter(Boolean);
 
-  if (sections.length && 'IntersectionObserver' in window) {
+  if (sections.length) {
     var setActive = function (id) {
       navLinks.forEach(function (link) {
-        var isActive = link.getAttribute('href') === '#' + id;
+        var isActive = id !== '' && link.getAttribute('href') === '#' + id;
         link.classList.toggle('active', isActive);
         if (isActive) {
           link.setAttribute('aria-current', 'true');
@@ -154,20 +154,39 @@
       });
     };
 
-    var sectionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
+    var ticking = false;
 
-    sections.forEach(function (section) {
-      sectionObserver.observe(section);
-    });
+    var updateActive = function () {
+      var probe = window.scrollY + 180;
+      var current = '';
+
+      sections.forEach(function (section) {
+        var top = section.getBoundingClientRect().top + window.scrollY;
+        if (top <= probe) {
+          current = section.id;
+        }
+      });
+
+      // At the very bottom, keep the last section highlighted
+      if (window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
+      }
+
+      setActive(current);
+    };
+
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        updateActive();
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateActive();
   }
 
   /* ------------------------------------------------------------------
