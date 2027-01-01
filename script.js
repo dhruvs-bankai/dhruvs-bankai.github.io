@@ -55,7 +55,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) {
+      if (window.innerWidth > 980) {
         closeNav();
       }
     });
@@ -75,7 +75,7 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
 
   /* ------------------------------------------------------------------
-     Project cards: expand / collapse details
+     Project cards: expand / collapse case studies
      ------------------------------------------------------------------ */
   var projectToggles = doc.querySelectorAll('.project-toggle');
 
@@ -84,18 +84,24 @@
       var panel = doc.getElementById(button.getAttribute('aria-controls'));
       var card = button.closest('.project');
       var expanded = button.getAttribute('aria-expanded') === 'true';
+      var nextExpanded = !expanded;
+      var openLabel = button.getAttribute('data-action') || 'View case study';
+      var closeLabel = button.getAttribute('data-close-label') || 'Close case study';
+      var titleEl = card ? card.querySelector('.project-title') : null;
+      var title = titleEl ? titleEl.textContent.trim() : '';
 
-      button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      button.setAttribute('aria-expanded', String(nextExpanded));
+      button.setAttribute('aria-label', (nextExpanded ? closeLabel : openLabel) + (title ? ': ' + title : ''));
       if (panel) {
-        panel.hidden = expanded;
+        panel.hidden = !nextExpanded;
       }
       if (card) {
-        card.classList.toggle('open', !expanded);
+        card.classList.toggle('open', nextExpanded);
       }
 
       var label = button.querySelector('.toggle-label');
       if (label) {
-        label.textContent = expanded ? 'Details' : 'Close';
+        label.textContent = nextExpanded ? closeLabel : openLabel;
       }
     });
   });
@@ -157,7 +163,7 @@
     var ticking = false;
 
     var updateActive = function () {
-      var probe = window.scrollY + 180;
+      var probe = window.scrollY + 200;
       var current = '';
 
       sections.forEach(function (section) {
@@ -187,13 +193,5 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     updateActive();
-  }
-
-  /* ------------------------------------------------------------------
-     Footer year
-     ------------------------------------------------------------------ */
-  var year = doc.getElementById('year');
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
   }
 })();
