@@ -9,7 +9,7 @@ Live site: https://dhruvs-bankai.github.io/
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All page content: hero, about, skills, project case studies, experience, education, availability, contact |
+| `index.html` | All page content: hero, about, skills, project case studies, experience, availability, contact |
 | `styles.css` | Theme tokens and all styles (dark theme, responsive layout, diagram styles, 404 page) |
 | `script.js` | Mobile menu, project case-study toggles, scroll reveal, active nav link |
 | `404.html` | Custom "page not found" page, served automatically by GitHub Pages |
